@@ -1,0 +1,31 @@
+name: "Pushover Notification"
+author: "Deni Bertovic"
+description: "Send notifications via Pushover"
+runs:
+  using: docker
+  image: "Dockerfile"
+branding:
+  icon: bell
+  color: blue
+inputs:
+  token:
+    description: "Pushover API token"
+    required: true
+  user:
+    description: "Pushover user key or group key"
+    required: true
+  message:
+    description: "The message content to send"
+    required: true
+  title:
+    description: "Message title"
+    required: false
+  url:
+    description: "Supplementary URL to include with the message"
+    required: false
+  priority:
+    description: "Message priority (-2 to 2)"
+    required: false
+  device:
+    description: "Specific device name to send to"
+    required: false

@@ -1,0 +1,13 @@
+name: build and publish
+permissions:
+  id-token: write # Important for at least docker gha cache
+  contents: read
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    uses: ./.github/workflows/build.yml
+    secrets: inherit
